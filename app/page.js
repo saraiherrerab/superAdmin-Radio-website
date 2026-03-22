@@ -7,7 +7,7 @@ import SearchBar from './components/SearchBar'
 import ClientSection from './components/ClientSection'
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState('premium')
+  const [activeTab, setActiveTab] = useState('general')
 
   const premiumClients = [
     {
@@ -15,14 +15,35 @@ export default function Home() {
       name: 'Radio Estrella',
       station: 'Estrella FM',
       email: 'estrella@radio.com',
-      active: true
+      active: true,
+      type: 'premium'
     },
     {
       id: 2,
       name: 'Radio Nueva',
       station: 'Nueva FM 88.3',
       email: 'nueva@radio.com',
-      active: true
+      active: true,
+      type: 'premium'
+    }
+  ]
+
+  const generalClients = [
+    {
+      id: 3,
+      name: 'Radio Tropical',
+      station: 'Tropical 100.5',
+      email: 'tropical@radio.com',
+      active: true,
+      type: 'general'
+    },
+    {
+      id: 4,
+      name: 'Radio Clásica',
+      station: 'Clásica 101.1',
+      email: 'clasica@radio.com',
+      active: false,
+      type: 'general'
     }
   ]
 
@@ -66,13 +87,25 @@ export default function Home() {
           />
         </div>
 
-        <SearchBar placeholder="Buscar en clientes premium..." />
-
-        <ClientSection 
-          title="Clientes Premium"
-          subtitle="2 clientes con acceso completo"
-          clients={premiumClients}
+        <SearchBar 
+          placeholder={activeTab === 'premium' ? 'Buscar en clientes premium...' : 'Buscar en clientes generales...'}
         />
+
+        {activeTab === 'premium' ? (
+          <ClientSection 
+            title="Clientes Premium"
+            subtitle="2 clientes con acceso completo"
+            clients={premiumClients}
+            type="premium"
+          />
+        ) : (
+          <ClientSection 
+            title="Clientes Generales"
+            subtitle="2 clientes con acceso de oyente"
+            clients={generalClients}
+            type="general"
+          />
+        )}
       </main>
     </>
   )

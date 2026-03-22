@@ -24,9 +24,17 @@ export default function EditClientModal({ isOpen, onClose, client }) {
 
   if (!isOpen) return null
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Updated data:', formData)
+    
+    // TODO: Conectar con endpoint de actualización de clientes premium
+    // const response = await fetch(`/api/premium-clients/${client.id}`, {
+    //   method: 'PUT',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify(formData)
+    // })
+    
+    console.log('Updated premium client data:', formData)
     onClose()
   }
 

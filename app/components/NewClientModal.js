@@ -12,9 +12,17 @@ export default function NewClientModal({ isOpen, onClose }) {
 
   if (!isOpen) return null
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Form data:', formData)
+    
+    // TODO: Conectar con endpoint de clientes premium
+    // const response = await fetch('/api/premium-clients', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify(formData)
+    // })
+    
+    console.log('Premium client data:', formData)
     onClose()
   }
 

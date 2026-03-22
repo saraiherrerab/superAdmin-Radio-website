@@ -9,7 +9,7 @@ export default function ClientCard({ client }) {
     <>
       <div className="client-card">
         <div className="client-header">
-          <span className={`status-badge ${client.active ? 'active' : ''}`}>
+          <span className={`status-badge ${client.active ? 'active' : 'inactive'}`}>
             {client.active ? 'Activo' : 'Inactivo'}
           </span>
           <label className="toggle">
